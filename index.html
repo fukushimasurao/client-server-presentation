@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>クライアント・サーバー構造</title>
+    <title>PHPはどこで動く？ - クライアントとサーバー</title>
     <style>
         * {
             margin: 0;
@@ -235,6 +235,232 @@
             border-radius: 20px;
             font-size: 1rem;
         }
+
+        /* ===== v2 追加スタイル ===== */
+        .question-box {
+            margin-top: 25px;
+            padding: 18px 28px;
+            background: #fff8e1;
+            border: 3px dashed #f39c12;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            color: #2c3e50;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .browser-frame {
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, #e8f4fd, #f0f8ff);
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .frame-label {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2980b9;
+            text-align: center;
+        }
+
+        .role {
+            font-weight: bold;
+            color: #e67e22;
+            margin-top: 5px;
+        }
+
+        .two-columns {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 10px;
+        }
+
+        .column {
+            flex: 1;
+            border: 3px solid #3498db;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .column h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .column .url-bar {
+            display: inline-block;
+        }
+
+        .column.choice {
+            background: #f8f9fa;
+            border-color: #bdc3c7;
+            padding: 10px 20px;
+        }
+
+        .column.choice h3 {
+            margin-bottom: 0;
+        }
+
+        .analogy {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .feature {
+            margin-top: 15px;
+            font-size: 1.2rem !important;
+        }
+
+        .compare-table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 1000px;
+            font-size: 1.25rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .compare-table th,
+        .compare-table td {
+            border: 2px solid #ecf0f1;
+            padding: 14px 18px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .compare-table tbody th {
+            background: #f8f9fa;
+            color: #2c3e50;
+            width: 22%;
+        }
+
+        .compare-table thead th.js {
+            background: #f7df1e;
+            color: #2c3e50;
+        }
+
+        .compare-table thead th.php {
+            background: #777bb3;
+            color: white;
+        }
+
+        .compare-table .sub {
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+
+        .roadmap {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .roadmap .step {
+            background: white;
+            border: 3px solid #764ba2;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .roadmap .step span {
+            display: block;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .roadmap .arrow {
+            font-size: 1.8rem;
+            color: #764ba2;
+        }
+
+        .my-pc {
+            border: 4px solid #3498db;
+            border-radius: 20px;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, #e8f4fd, #f0f8ff);
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .my-pc h3 {
+            text-align: center;
+            color: #2980b9;
+            font-size: 1.6rem;
+            margin-bottom: 0;
+        }
+
+        .flow-box {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .flow-step {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .flow-step.server {
+            background: #fdf2e8;
+        }
+
+        .flow-step .sub {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+        }
+
+        .flow-arrows {
+            justify-content: space-around;
+            margin: 0 20px;
+        }
+
+        .flow-arrows > div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .flow-list {
+            margin: 12px auto 0;
+            padding-left: 1.2em;
+            max-width: 260px;
+        }
+
+        .slide .flow-list li {
+            text-align: left;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .flow-list code {
+            background: #ecf0f1;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        .slide .summary-list li {
+            text-align: left;
+        }
+
+        /* 1ステップずつ表示する要素 */
+        .fragment {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .fragment.visible {
+            opacity: 1;
+        }
     </style>
 </head>
 <body>
@@ -242,530 +468,260 @@
         <!-- スライド 1: タイトル -->
         <div class="slide active">
             <div class="copyright">© G's 福島</div>
-            <h1>クライアント・サーバー構造</h1>
-            <p style="font-size: 1.5rem; color: #7f8c8d; margin-top: 30px;">Webアプリケーションの基礎を理解しよう</p>
+            <h1 style="margin-top: 80px;">PHPはどこで動く？</h1>
+            <p style="font-size: 1.5rem; color: #7f8c8d; margin-top: 30px;">クライアントとサーバーの超概略</p>
             <div style="margin-top: 50px;">
-                <div class="highlight">プログラミング初心者向け</div>
+                <div class="highlight">PHP Day1</div>
             </div>
         </div>
 
-        <!-- スライド 2: 今日学ぶこと -->
+        <!-- スライド 2: これまでの学習 -->
         <div class="slide">
             <div class="copyright">© G's 福島</div>
-            <h2>今日学ぶこと</h2>
-            <ul style="font-size: 1.4rem; max-width: 600px;">
-                <li>クライアントとサーバーの役割</li>
-                <li>リクエストとレスポンスの流れ</li>
-                <li>PHPでのサーバー処理</li>
-                <li>HTML/CSS/JavaScriptの役割</li>
-                <li>実際の処理の流れ</li>
-            </ul>
-        </div>
-
-        <!-- スライド 3: Webサーバーの特徴 -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>Webサーバーの特徴</h2>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1000px;">
-                <div class="tech-item">
-                    <h4>⏰ 稼働時間</h4>
-                    <p>24時間365日稼働<br>世界中からいつでもアクセス可能</p>
-                </div>
-                <div class="tech-item">
-                    <h4>🖥️ Webサーバーソフト</h4>
-                    <p>Apache、Nginx<br>リクエストを受け取り処理</p>
-                </div>
-                <div class="tech-item">
-                    <h4>💬 プログラミング言語</h4>
-                    <p>PHP、Ruby、Python<br>動的なコンテンツを生成</p>
-                </div>
-                <div class="tech-item">
-                    <h4>📚 今回の学習</h4>
-                    <p style="color: #e74c3c; font-weight: bold;">PHP言語を使用<br>Webアプリケーション開発</p>
+            <h2>これまで学んだこと</h2>
+            <div class="browser-frame">
+                <div class="frame-label">🌐 あなたのブラウザの中</div>
+                <div class="tech-stack" style="margin: 10px 0;">
+                    <div class="tech-item">
+                        <h4>HTML</h4>
+                        <p>何を出すか</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>CSS</h4>
+                        <p>どう見せるか</p>
+                    </div>
+                    <div class="tech-item">
+                        <h4>JavaScript</h4>
+                        <p>どう動かすか</p>
+                    </div>
                 </div>
             </div>
-            <div style="margin-top: 30px; padding: 20px; background: #ecf0f1; border-radius: 10px;">
-                <p style="font-size: 1.2rem; color: #2c3e50;"><strong>ポイント：</strong> サーバーは常時稼働し、様々な技術でWebサービスを提供</p>
+            <p style="margin-top: 30px;">ここまでの技術は、すべて<strong>ブラウザの中</strong>で動いていました</p>
+            <div class="question-box">
+                🤔 では、フォームに入力したデータを、<strong>他の人と共有</strong>するにはどうすればいい？
             </div>
         </div>
 
-        <!-- スライド 4: クライアントとサーバーの基本概念 -->
+        <!-- スライド 3: クライアントとサーバー -->
         <div class="slide">
             <div class="copyright">© G's 福島</div>
-            <h2>クライアントとサーバーとは？</h2>
+            <h2>クライアントとサーバー</h2>
             <div class="computer-server-diagram">
                 <div class="computer">
-                    <div class="device-icon">💻</div>
+                    <div class="device-icon">🌐</div>
                     <h3>クライアント</h3>
-                    <p>あなたのパソコン<br>ブラウザ（Chrome, Safari等）</p>
+                    <p>ブラウザ<br>（Chrome, Safari など）</p>
+                    <p class="role">＝ お客さん</p>
                 </div>
                 <div class="request-response">
-                    <span>リクエスト →</span>
-                    <span>← レスポンス</span>
+                    <span style="color: #e74c3c;">リクエスト（注文）→</span>
+                    <span style="color: #27ae60;">← レスポンス（料理）</span>
                 </div>
                 <div class="server-box">
                     <div class="device-icon">🖥️</div>
                     <h3>サーバー</h3>
                     <p>Webサイトを<br>提供するコンピュータ</p>
+                    <p class="role">＝ お店</p>
                 </div>
             </div>
-            <p style="margin-top: 30px; font-size: 1.2rem;">クライアントが「お客さん」、サーバーが「お店」のような関係です</p>
+            <p style="margin-top: 20px;">ブラウザがURLにアクセスする ＝ お店に<strong>注文</strong>する</p>
+            <p>サーバーが返すHTML ＝ お店が出す<strong>料理</strong></p>
         </div>
 
-        <!-- スライド 5: リクエスト・レスポンスの流れ（静的サイト） -->
+        <!-- スライド 4: 静的と動的 -->
         <div class="slide">
             <div class="copyright">© G's 福島</div>
-            <h2>リクエスト・レスポンスの流れ</h2>
-            <h3 style="color: #6c757d; margin-bottom: 30px; font-size: 2rem;">📄 静的サイトの場合</h3>
-            <div class="computer-server-diagram">
-                <div class="computer" style="min-width: 300px;">
-                    <div class="device-icon">💻</div>
-                    <h3 style="font-size: 1.5rem;">クライアント</h3>
-                    <div style="margin: 20px 0;">
-                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem;">
-                            <strong>1.</strong> URLを入力
-                        </div>
-                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem;">
-                            <strong>2.</strong> リクエスト送信
-                        </div>
-                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem;">
-                            <strong>4.</strong> HTMLを表示
-                        </div>
+            <h2>静的なページと、動的なページ</h2>
+            <div class="two-columns">
+                <div class="column" style="background: #f8f9fa; border-color: #6c757d;">
+                    <h3 style="color: #6c757d;">📄 静的（.html）</h3>
+                    <p class="analogy">作り置きの料理を、そのまま出す</p>
+                    <div class="url-bar">index.html</div>
+                    <p>用意してあるファイルを<br>そのまま返す</p>
+                    <p class="feature">👉 誰が見ても<strong>同じ内容</strong></p>
+                </div>
+                <div class="column" style="background: #fff8e1; border-color: #ffc107;">
+                    <h3 style="color: #856404;">⚡ 動的（.php）</h3>
+                    <p class="analogy">注文を受けてから、厨房で作る</p>
+                    <div class="url-bar">user.php?name=田中</div>
+                    <p>サーバーで<strong>PHPが動いて</strong><br>その場でHTMLを作って返す</p>
+                    <p class="feature">👉 「こんにちは、<strong>田中</strong>さん」のように<br>人や状況で<strong>内容が変わる</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- スライド 5: PHPは厨房で動く -->
+        <div class="slide">
+            <div class="copyright">© G's 福島</div>
+            <h2>PHPは「お店の厨房」で動く</h2>
+            <p>サーバーに、こんな <strong>hello02.php</strong> があるとします</p>
+            <div class="code-block" style="white-space: pre; font-size: 1.1rem;">&lt;p&gt;私の名前は &lt;?php echo '福島'; ?&gt;です。&lt;/p&gt;</div>
+            <div class="question-box">
+                🤔 ブラウザに届くのは、どっち？
+            </div>
+            <div class="two-columns" style="max-width: 900px;">
+                <div class="column choice">
+                    <h3>A</h3>
+                    <div class="code-block" style="white-space: pre; font-size: 0.95rem; margin: 10px 0;">&lt;p&gt;私の名前は &lt;?php echo '福島'; ?&gt;です。&lt;/p&gt;</div>
+                </div>
+                <div class="column choice">
+                    <h3>B</h3>
+                    <div class="code-block" style="white-space: pre; font-size: 0.95rem; margin: 10px 0;">&lt;p&gt;私の名前は 福島です。&lt;/p&gt;</div>
+                </div>
+            </div>
+            <p style="margin-top: 10px;">予想を<strong>Slack</strong>に書いてください。答えは、このあと<strong>実験</strong>で確かめます</p>
+        </div>
+
+        <!-- スライド 6: JSとPHPの違い -->
+        <div class="slide">
+            <div class="copyright">© G's 福島</div>
+            <h2>JavaScript と PHP の違い</h2>
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th class="js">JavaScript</th>
+                        <th class="php">PHP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>どこで動く？</th>
+                        <td>ブラウザ<br><span class="sub">（お客さん側）</span></td>
+                        <td>サーバー<br><span class="sub">（お店の厨房）</span></td>
+                    </tr>
+                    <tr>
+                        <th>いつ動く？</th>
+                        <td>ページが届いた<strong>あと</strong><br><span class="sub">クリックしたときなど</span></td>
+                        <td>ページを返す<strong>前</strong><br><span class="sub">HTMLを作るとき</span></td>
+                    </tr>
+                    <tr>
+                        <th>得意なこと</th>
+                        <td>画面を動かす<br>すぐに反応する</td>
+                        <td>データを保存する<br>みんなで共有する</td>
+                    </tr>
+                    <tr>
+                        <th>コードは見える？</th>
+                        <td>見える<br><span class="sub">（ページのソースに残る）</span></td>
+                        <td>？<br><span class="sub">（このあと実験で確認）</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 20px;">どちらが偉いではなく、<strong>役割分担</strong>です</p>
+        </div>
+
+        <!-- スライド 7: なぜサーバーが必要？ -->
+        <div class="slide">
+            <div class="copyright">© G's 福島</div>
+            <h2>なぜサーバーで動かすの？</h2>
+            <div class="two-columns">
+                <div class="column" style="background: #f8f9fa; border-color: #6c757d;">
+                    <h3 style="color: #6c757d;">JavaScript だけだと…</h3>
+                    <p style="font-size: 2.5rem; margin: 10px 0;">🌐 🌐 🌐</p>
+                    <p>入力したデータは<br><strong>自分のブラウザの中だけ</strong></p>
+                    <p class="feature">👉 他の人からは見えない</p>
+                </div>
+                <div class="column" style="background: #e8f6f3; border-color: #27ae60;">
+                    <h3 style="color: #27ae60;">PHP（サーバー）があると</h3>
+                    <p style="font-size: 2.5rem; margin: 10px 0;">🌐 🌐 🌐 → 🖥️</p>
+                    <p>データを<strong>サーバーに保存</strong>して</p>
+                    <p class="feature">👉 <strong>みんなで共有</strong>できる</p>
+                </div>
+            </div>
+            <div class="roadmap">
+                <div class="step"><span>今日</span>テキストファイルに保存</div>
+                <div class="arrow">→</div>
+                <div class="step"><span>Day2</span>データベースに保存</div>
+                <div class="arrow">→</div>
+                <div class="step"><span>Day4</span>ログイン機能</div>
+            </div>
+        </div>
+
+        <!-- スライド 8: フォームで送ると何が起きる？ -->
+        <div class="slide">
+            <div class="copyright">© G's 福島</div>
+            <h2>フォームで送ると、何が起きる？</h2>
+            <div class="computer-server-diagram" style="max-width: 1150px; align-items: stretch;">
+                <div class="computer flow-box">
+                    <div class="device-icon">🌐</div>
+                    <h3>ブラウザ</h3>
+                    <div class="flow-step fragment" data-step="1"><strong>①</strong> input.php のフォームに<br>入力して「送信」</div>
+                    <div class="flow-step fragment" data-step="5" style="margin-top: 60px;"><strong>⑤</strong> 届いたHTMLを表示<br><span class="sub">「書き込みしました」</span></div>
+                </div>
+                <div class="request-response flow-arrows">
+                    <div class="fragment" data-step="2">
+                        <span style="color: #e74c3c;">② リクエスト →</span>
+                        <div class="url-bar" style="font-size: 0.9rem;">name=田中&amp;birthPlace=東京</div>
+                    </div>
+                    <div class="fragment" data-step="4">
+                        <span style="color: #27ae60;">← ④ レスポンス</span>
+                        <div class="url-bar" style="font-size: 0.9rem;">HTML</div>
                     </div>
                 </div>
-                <div class="request-response">
-                    <div style="margin: 20px 0;">
-                        <span style="color: #e74c3c; font-size: 1.5rem;">リクエスト →</span>
-                    </div>
-                    <div style="margin: 20px 0;">
-                        <span style="color: #27ae60; font-size: 1.5rem;">← レスポンス</span>
-                    </div>
-                </div>
-                <div class="server-box" style="min-width: 300px; border-color: #6c757d;">
+                <div class="server-box flow-box">
                     <div class="device-icon">🖥️</div>
-                    <h3 style="font-size: 1.5rem;">サーバー</h3>
-                    <div style="margin: 20px 0;">
-                        <div style="background: #e9ecef; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem;">
-                            <strong>3.</strong> ファイル読み込み・送信
-                        </div>
-                        <div style="background: #e9ecef; padding: 12px; border-radius: 8px; margin: 10px 0; font-size: 1rem; color: #6c757d;">
-                            処理なし（高速）
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px; border: 2px solid #6c757d;">
-                <p style="font-size: 1.3rem; color: #2c3e50; text-align: center;"><strong>特徴：</strong> シンプルで高速、全員に同じ内容を表示</p>
-            </div>
-        </div>
-
-        <!-- スライド 6: リクエスト・レスポンスの流れ（動的サイト） -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>リクエスト・レスポンスの流れ</h2>
-            <h3 style="color: #856404; margin-bottom: 30px; font-size: 2rem;">⚡ 動的サイト（PHP）の場合</h3>
-            <div class="computer-server-diagram">
-                <div class="computer" style="min-width: 300px;">
-                    <div class="device-icon">💻</div>
-                    <h3 style="font-size: 1.5rem;">クライアント</h3>
-                    <div style="margin: 20px 0;">
-                        <div style="background: #e8f4fd; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem;">
-                            <strong>1.</strong> URLを入力
-                        </div>
-                        <div style="background: #e8f4fd; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem;">
-                            <strong>2.</strong> リクエスト送信
-                        </div>
-                        <div style="background: #e8f4fd; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem;">
-                            <strong>5.</strong> HTMLを表示
-                        </div>
-                    </div>
-                </div>
-                <div class="request-response">
-                    <div style="margin: 20px 0;">
-                        <span style="color: #e74c3c; font-size: 1.5rem;">リクエスト →</span>
-                    </div>
-                    <div style="margin: 20px 0;">
-                        <span style="color: #27ae60; font-size: 1.5rem;">← レスポンス</span>
-                    </div>
-                </div>
-                <div class="server-box" style="min-width: 300px;">
-                    <div class="device-icon">🖥️</div>
-                    <h3 style="font-size: 1.5rem;">サーバー</h3>
-                    <div style="margin: 20px 0;">
-                        <div style="background: #fdf2e8; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem;">
-                            <strong>3.</strong> PHP処理実行
-                        </div>
-                        <div style="background: #fdf2e8; padding: 15px; border-radius: 8px; margin: 10px 0; font-size: 1.1rem;">
-                            <strong>4.</strong> HTML生成・送信
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div style="margin-top: 40px; padding: 20px; background: #fff3cd; border-radius: 10px; border: 2px solid #ffc107;">
-                <p style="font-size: 1.3rem; color: #2c3e50; text-align: center;"><strong>特徴：</strong> 柔軟で個人化、ユーザーごとに異なる内容を表示</p>
-            </div>
-        </div>
-
-        <!-- スライド 7: 本来のサーバー環境 -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>本来のサーバー環境</h2>
-            <h3 style="color: #e74c3c; margin-bottom: 30px; font-size: 1.8rem;">☁️ 外部サーバーを借りる場合</h3>
-            
-            <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: 40px auto;">
-                <div class="computer" style="min-width: 250px;">
-                    <div class="device-icon">💻</div>
-                    <h3>開発者のPC</h3>
-                    <p>コードを書く<br>ローカルでテスト</p>
-                </div>
-                <div style="display: flex; flex-direction: column; align-items: center; margin: 0 30px;">
-                    <span style="color: #e74c3c; font-size: 1.5rem; margin-bottom: 10px;">アップロード →</span>
-                    <span style="color: #27ae60; font-size: 1.5rem;">← アクセス</span>
-                </div>
-                <div class="server-box" style="min-width: 250px; background: linear-gradient(135deg, #ff6b6b, #ee5a52); color: white;">
-                    <div class="device-icon">☁️</div>
-                    <h3 style="color: white;">外部サーバー</h3>
-                    <p style="color: white;">AWS・さくら・エックス<br>レンタルサーバー等</p>
-                </div>
-            </div>
-            
-            <div style="margin-top: 50px;">
-                <h4 style="color: #e74c3c; font-size: 1.4rem; margin-bottom: 20px;">❌ 学習には不便な点</h4>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px;">
-                    <div style="background: #ffe6e6; border: 2px solid #e74c3c; border-radius: 10px; padding: 20px;">
-                        <h5 style="color: #c0392b;">💰 コストがかかる</h5>
-                        <p>月額費用が必要</p>
-                    </div>
-                    <div style="background: #ffe6e6; border: 2px solid #e74c3c; border-radius: 10px; padding: 20px;">
-                        <h5 style="color: #c0392b;">⏰ 時間がかかる</h5>
-                        <p>アップロード・設定に時間</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- スライド 8: XAMPP環境 -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>XAMPP：学習用仮想環境</h2>
-            <h3 style="color: #27ae60; margin-bottom: 30px; font-size: 1.8rem;">🏠 パソコンの中に仮想サーバーを構築</h3>
-            
-            <div style="position: relative; max-width: 700px; margin: 0 auto;">
-                <div style="border: 4px solid #3498db; border-radius: 20px; padding: 50px; background: linear-gradient(135deg, #e8f4fd, #f0f8ff);">
-                    <h3 style="text-align: center; color: #2980b9; margin-bottom: 40px; font-size: 1.8rem;">💻 あなたのパソコン</h3>
-                    
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
-                        <div style="background: white; border: 3px solid #27ae60; border-radius: 15px; padding: 20px; text-align: center; min-width: 150px;">
-                            <div style="font-size: 3rem;">🌐</div>
-                            <h4>ブラウザ</h4>
-                            <p style="font-size: 1rem; color: #27ae60;"><strong>localhost:80</strong></p>
-                        </div>
-                        
-                        <div style="margin: 0 20px;">
-                            <div style="color: #e74c3c; font-size: 1.3rem; margin-bottom: 5px;">→ リクエスト</div>
-                            <div style="color: #27ae60; font-size: 1.3rem;">← レスポンス</div>
-                        </div>
-                        
-                        <div style="background: white; border: 3px solid #e74c3c; border-radius: 15px; padding: 20px; text-align: center; min-width: 150px;">
-                            <div style="font-size: 3rem;">⚙️</div>
-                            <h4>XAMPP</h4>
-                            <p style="font-size: 1rem; color: #e74c3c;"><strong>仮想サーバー</strong></p>
-                        </div>
-                    </div>
-                    
-                    <div style="display: flex; justify-content: space-around;">
-                        <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 10px; padding: 15px; text-align: center; min-width: 100px;">
-                            <div style="font-size: 2rem;">🅰️</div>
-                            <p style="font-size: 1rem; margin: 5px 0;"><strong>Apache</strong></p>
-                            <p style="font-size: 0.9rem; color: #856404;">Webサーバー</p>
-                        </div>
-                        <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 10px; padding: 15px; text-align: center; min-width: 100px;">
-                            <div style="font-size: 2rem;">🐘</div>
-                            <p style="font-size: 1rem; margin: 5px 0;"><strong>MySQL</strong></p>
-                            <p style="font-size: 0.9rem; color: #856404;">データベース</p>
-                        </div>
-                        <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 10px; padding: 15px; text-align: center; min-width: 100px;">
-                            <div style="font-size: 2rem;">🐍</div>
-                            <p style="font-size: 1rem; margin: 5px 0;"><strong>PHP</strong></p>
-                            <p style="font-size: 0.9rem; color: #856404;">プログラム実行</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div style="margin-top: 40px; padding: 20px; background: #e8f6f3; border-radius: 10px; border-left: 5px solid #27ae60;">
-                <p style="font-size: 1.3rem; color: #2c3e50; text-align: center; margin: 0;"><strong>✅ メリット：</strong> 外部サーバー不要・即座にテスト・無料で学習可能</p>
-            </div>
-        </div>
-
-        <!-- スライド 9: PHPでのサーバー処理 -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>PHPでのサーバー処理例</h2>
-            <div class="code-block">&lt;?php
-    // リクエストを受信
-    $name = $_GET['name'] ?? 'ゲスト';
-    
-    // データベースから情報を取得（例）
-    $message = "こんにちは、" . $name . "さん！";
-    
-    // HTMLを生成してレスポンス
-    echo "&lt;html&gt;";
-    echo "    &lt;head&gt;";
-    echo "        &lt;title&gt;挨拶ページ&lt;/title&gt;";
-    echo "    &lt;/head&gt;";
-    echo "    &lt;body&gt;";
-    echo "        &lt;h1&gt;" . $message . "&lt;/h1&gt;";
-    echo "    &lt;/body&gt;";
-    echo "&lt;/html&gt;";
-?&gt;</div>
-            <p>サーバーが<span class="highlight">動的にHTML</span>を生成してクライアントに送信</p>
-        </div>
-
-        <!-- スライド 10: クライアント側の処理 -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>クライアント側での処理</h2>
-            <div class="tech-stack">
-                <div class="tech-item">
-                    <h4>HTML</h4>
-                    <p>ページの構造を定義</p>
-                </div>
-                <div class="tech-item">
-                    <h4>CSS</h4>
-                    <p>見た目やスタイルを設定</p>
-                </div>
-                <div class="tech-item">
-                    <h4>JavaScript</h4>
-                    <p>動的な動作を実現</p>
-                </div>
-            </div>
-            <p style="margin-top: 30px;">ブラウザがこれらを解釈して、美しいWebページを表示します</p>
-        </div>
-
-        <!-- スライド 11: 具体的な処理の流れ -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>具体的な処理の流れ</h2>
-            <div class="url-bar">https://example.com/user.php?name=田中</div>
-            <div class="computer-server-diagram">
-                <div class="computer">
-                    <div class="device-icon">💻</div>
-                    <h4>1. リクエスト送信</h4>
-                    <p>ブラウザがURLにアクセス<br>GET /user.php?name=田中</p>
-                </div>
-                <div class="request-response">
-                    <span style="color: #e74c3c;">リクエスト →</span>
-                    <span style="color: #27ae60;">← レスポンス</span>
-                </div>
-                <div class="server-box">
-                    <div class="device-icon">🖥️</div>
-                    <h4>2. PHP処理実行</h4>
-                    <p>パラメータを受信<br>データ処理・HTML生成</p>
-                </div>
-            </div>
-            <div style="margin-top: 30px; display: flex; justify-content: space-between; max-width: 1000px;">
-                <div style="background: #ecf0f1; padding: 20px; border-radius: 10px; width: 45%;">
-                    <h4 style="color: #e74c3c; margin-bottom: 10px;">4. ブラウザ表示</h4>
-                    <p>受信したHTMLを解釈して画面に表示</p>
-                </div>
-                <div style="background: #ecf0f1; padding: 20px; border-radius: 10px; width: 45%;">
-                    <h4 style="color: #27ae60; margin-bottom: 10px;">3. レスポンス送信</h4>
-                    <p>完成したHTMLをクライアントに返送</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- スライド 12: 静的サイト vs 動的サイト -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>静的サイト vs 動的サイト</h2>
-            <div style="display: flex; justify-content: space-between; gap: 30px; max-width: 1200px;">
-                <div style="flex: 1; background: #f8f9fa; border: 3px solid #6c757d; border-radius: 15px; padding: 25px;">
-                    <h3 style="color: #6c757d; text-align: center; margin-bottom: 20px;">📄 静的サイト</h3>
-                    <div style="margin-bottom: 20px;">
-                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #6c757d;">
-                            <strong>1. リクエスト:</strong> index.html
-                        </div>
-                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #6c757d;">
-                            <strong>2. ファイル読み取り:</strong> 既存のHTMLファイル
-                        </div>
-                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #6c757d;">
-                            <strong>3. そのまま返送:</strong> HTML/CSS/JS
-                        </div>
-                    </div>
-                    <div style="background: #e9ecef; padding: 15px; border-radius: 8px;">
-                        <p style="font-size: 1rem; margin: 0;"><strong>特徴:</strong> 高速、シンプル<br>全員に同じ内容を表示</p>
-                    </div>
-                </div>
-
-                <div style="display: flex; align-items: center; font-size: 3rem; font-weight: bold; color: #2c3e50;">
-                    VS
-                </div>
-
-                <div style="flex: 1; background: #fff3cd; border: 3px solid #ffc107; border-radius: 15px; padding: 25px;">
-                    <h3 style="color: #856404; text-align: center; margin-bottom: 20px;">⚡ 動的サイト（PHP）</h3>
-                    <div style="margin-bottom: 20px;">
-                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #ffc107;">
-                            <strong>1. リクエスト:</strong> user.php?name=田中
-                        </div>
-                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #ffc107;">
-                            <strong>2. PHP処理:</strong> パラメータ解析・計算
-                        </div>
-                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #ffc107;">
-                            <strong>3. HTML生成:</strong> 個別に作成して返送
-                        </div>
-                    </div>
-                    <div style="background: #fff3cd; padding: 15px; border-radius: 8px;">
-                        <p style="font-size: 1rem; margin: 0;"><strong>特徴:</strong> 柔軟、個人化<br>ユーザーごとに異なる内容</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- スライド 13: レスポンスの中身 -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>サーバーからのレスポンス例</h2>
-            <div style="display: flex; gap: 15px; align-items: flex-start; max-width: 1000px;">
-                <div style="flex: 1;">
-                    <div class="code-block" style="font-size: 0.8rem; padding: 15px; max-height: 400px; overflow-y: auto;">HTTPS/1.1 200 OK
-Content-Type: text/html; charset=UTF-8
-
-&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-    &lt;head&gt;
-        &lt;title&gt;挨拶ページ&lt;/title&gt;
-        &lt;style&gt;
-            body { 
-                font-family: Arial; 
-                background-color: #f0f0f0; 
-            }
-            h1 { 
-                color: blue; 
-                text-align: center; 
-            }
-        &lt;/style&gt;
-    &lt;/head&gt;
-    &lt;body&gt;
-        &lt;h1&gt;こんにちは、田中さん！&lt;/h1&gt;
-        &lt;script&gt;
-            alert('ようこそ！');
-        &lt;/script&gt;
-    &lt;/body&gt;
-&lt;/html&gt;</div>
-                </div>
-                <div style="flex: 0.5; background: #e8f6f3; padding: 15px; border-radius: 10px; border-left: 5px solid #27ae60;">
-                    <h3 style="color: #27ae60; margin-bottom: 10px; font-size: 1.3rem;">重要なポイント</h3>
-                    <ul style="text-align: left; font-size: 0.9rem; line-height: 1.6;">
-                        <li><strong>200 OK</strong><br>成功のステータスコード</li>
-                        <li><strong>Content-Type: text/html</strong><br>PHPが処理してHTMLに変換</li>
-                        <li><strong>PHPコードが消失</strong><br>純粋なHTMLだけが送信</li>
-                        <li><strong>完全なWebページ</strong><br>HTML+CSS+JSが含まれる</li>
+                    <h3>サーバー</h3>
+                    <div class="fragment" data-step="3">
+                    <div class="flow-step server"><strong>③</strong> write.php の <strong>PHP</strong> が動く</div>
+                    <ul class="flow-list">
+                        <li><code>$_POST</code> で受け取る</li>
+                        <li><code>data.txt</code> に保存する</li>
+                        <li>結果の<strong>HTML</strong>を作る</li>
                     </ul>
+                    </div>
                 </div>
             </div>
+            <p class="fragment" data-step="6" style="margin-top: 20px;">PHPはサーバーで <strong>受け取って → 処理して → HTMLにして返す</strong></p>
+            <p class="fragment" data-step="6" style="font-size: 1.1rem; color: #7f8c8d;">この流れを、今日のコマ2（受け取る）とコマ3（保存する）で作ります</p>
         </div>
 
-        <!-- スライド 14: PHPを学ぶとできること -->
+        <!-- スライド 9: XAMPP -->
         <div class="slide">
             <div class="copyright">© G's 福島</div>
-            <h2>PHPを学ぶとできること</h2>
-            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; max-width: 1000px;">
-                <div class="tech-item" style="background: linear-gradient(135deg, #e8f5e8, #f0f8f0); border-color: #28a745; padding: 15px;">
-                    <h4 style="color: #28a745; font-size: 1.1rem;">🛒 ECサイト</h4>
-                    <p style="font-size: 0.9rem; margin-bottom: 8px;">商品一覧、ショッピングカート<br>決済システム、在庫管理</p>
-                    <div style="background: rgba(40, 167, 69, 0.1); padding: 8px; border-radius: 5px; font-size: 0.75rem; text-align: left;">
-                        <strong>なぜ？</strong><br>
-                        • <strong>DB連携</strong>で商品・在庫管理<br>
-                        • <strong>Session</strong>でカート状態保持<br>
-                        • <strong>フォーム処理</strong>で注文受付
+            <h2>XAMPP：自分のPCの中に「お店」を開く</h2>
+            <div class="my-pc">
+                <h3>💻 あなたのパソコン</h3>
+                <div class="computer-server-diagram" style="margin: 10px 0;">
+                    <div class="computer" style="min-width: 180px;">
+                        <div class="device-icon">🌐</div>
+                        <h4>ブラウザ</h4>
+                        <p class="role">お客さん</p>
                     </div>
-                </div>
-                <div class="tech-item" style="background: linear-gradient(135deg, #e3f2fd, #f0f8ff); border-color: #007bff; padding: 15px;">
-                    <h4 style="color: #007bff; font-size: 1.1rem;">👥 会員システム</h4>
-                    <p style="font-size: 0.9rem; margin-bottom: 8px;">ユーザー登録・ログイン<br>マイページ、プロフィール管理</p>
-                    <div style="background: rgba(0, 123, 255, 0.1); padding: 8px; border-radius: 5px; font-size: 0.75rem; text-align: left;">
-                        <strong>なぜ？</strong><br>
-                        • <strong>Session</strong>でログイン状態管理<br>
-                        • <strong>暗号化</strong>でパスワード保護<br>
-                        • <strong>DB</strong>でユーザー情報管理
+                    <div class="request-response">
+                        <span style="color: #e74c3c;">localhost にアクセス →</span>
+                        <span style="color: #27ae60;">← HTML</span>
                     </div>
-                </div>
-                <div class="tech-item" style="background: linear-gradient(135deg, #fff3e0, #fffaf0); border-color: #fd7e14; padding: 15px;">
-                    <h4 style="color: #fd7e14; font-size: 1.1rem;">📝 ブログ・CMS</h4>
-                    <p style="font-size: 0.9rem; margin-bottom: 8px;">記事投稿・編集システム<br>WordPress等の基盤技術</p>
-                    <div style="background: rgba(253, 126, 20, 0.1); padding: 8px; border-radius: 5px; font-size: 0.75rem; text-align: left;">
-                        <strong>なぜ？</strong><br>
-                        • <strong>動的HTML生成</strong>で記事表示<br>
-                        • <strong>ファイル操作</strong>で画像アップ<br>
-                        • <strong>DB</strong>で記事・コメント管理
-                    </div>
-                </div>
-                <div class="tech-item" style="background: linear-gradient(135deg, #f3e5f5, #faf5ff); border-color: #6f42c1; padding: 15px;">
-                    <h4 style="color: #6f42c1; font-size: 1.1rem;">📊 データ管理</h4>
-                    <p style="font-size: 0.9rem; margin-bottom: 8px;">データベース連携<br>顧客情報・売上管理</p>
-                    <div style="background: rgba(111, 66, 193, 0.1); padding: 8px; border-radius: 5px; font-size: 0.75rem; text-align: left;">
-                        <strong>なぜ？</strong><br>
-                        • <strong>PDO/MySQLi</strong>でDB操作<br>
-                        • <strong>SQL</strong>でデータ検索・集計<br>
-                        • <strong>CSV出力</strong>でレポート生成
-                    </div>
-                </div>
-                <div class="tech-item" style="background: linear-gradient(135deg, #e8f5e8, #f0f8f0); border-color: #20c997; padding: 15px;">
-                    <h4 style="color: #20c997; font-size: 1.1rem;">📱 API開発</h4>
-                    <p style="font-size: 0.9rem; margin-bottom: 8px;">モバイルアプリとの連携<br>外部サービスとの連動</p>
-                    <div style="background: rgba(32, 201, 151, 0.1); padding: 8px; border-radius: 5px; font-size: 0.75rem; text-align: left;">
-                        <strong>なぜ？</strong><br>
-                        • <strong>JSON</strong>でデータ送受信<br>
-                        • <strong>HTTP</strong>でRESTful API<br>
-                        • <strong>cURL</strong>で外部API連携
-                    </div>
-                </div>
-                <div class="tech-item" style="background: linear-gradient(135deg, #ffe6e6, #fff0f0); border-color: #dc3545; padding: 15px;">
-                    <h4 style="color: #dc3545; font-size: 1.1rem;">🔒 セキュリティ</h4>
-                    <p style="font-size: 0.9rem; margin-bottom: 8px;">安全なWebアプリケーション<br>ユーザー情報の保護</p>
-                    <div style="background: rgba(220, 53, 69, 0.1); padding: 8px; border-radius: 5px; font-size: 0.75rem; text-align: left;">
-                        <strong>なぜ？</strong><br>
-                        • <strong>XSS対策</strong>で悪意あるスクリプト防止<br>
-                        • <strong>CSRF対策</strong>で不正リクエスト防止<br>
-                        • <strong>入力検証</strong>でデータの安全性確保
+                    <div class="server-box" style="min-width: 220px;">
+                        <div class="device-icon">⚙️</div>
+                        <h4>XAMPP</h4>
+                        <p class="role">お店</p>
+                        <p style="font-size: 1rem; margin: 0;">Apache（Webサーバー）<br>PHP（プログラム実行）<br>MySQL（DB・Day2から）</p>
                     </div>
                 </div>
             </div>
-            <div style="margin-top: 20px; padding: 15px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 15px; text-align: center;">
-                <h3 style="color: white; margin-bottom: 8px; font-size: 1.3rem;">🎯 授業修了後の目標</h3>
-                <p style="font-size: 1rem; margin: 0;">これらのPHP機能を組み合わせて、簡単なWebアプリケーションを一人で作れるようになる！</p>
-            </div>
+            <p style="margin-top: 20px;"><strong>localhost</strong> ＝「自分自身のPC」という意味</p>
+            <p style="font-size: 1.1rem; color: #7f8c8d;">1台のPCが、お客さんとお店の<strong>両方の役</strong>をしています<br>本番では、お店は外部のサーバー（レンタルサーバーやAWSなど）に置きます</p>
         </div>
 
-        <!-- スライド 15: まとめ -->
+        <!-- スライド 10: まとめ -->
         <div class="slide">
             <div class="copyright">© G's 福島</div>
             <h2>まとめ</h2>
-            <ul style="font-size: 1.3rem; max-width: 700px;">
-                <li><strong>クライアント</strong>：ユーザーのブラウザ（リクエスト送信）</li>
-                <li><strong>サーバー</strong>：PHPでリクエストを処理</li>
-                <li><strong>レスポンス</strong>：HTMLに変換してクライアントに返送</li>
-                <li><strong>表示</strong>：ブラウザがHTML/CSS/JSを解釈して描画</li>
+            <ul class="summary-list" style="font-size: 1.3rem; max-width: 820px;">
+                <li><strong>クライアント</strong>（ブラウザ）＝ お客さん、<strong>サーバー</strong> ＝ お店</li>
+                <li>PHPは<strong>サーバー</strong>で動いて、HTMLを作って返す</li>
+                <li>JSはブラウザ、PHPはサーバー。<strong>役割分担</strong></li>
+                <li>フォームのデータも、サーバーで<strong>受け取って・処理して・HTMLで返す</strong></li>
+                <li>サーバーがあるから、データを<strong>保存・共有</strong>できる</li>
             </ul>
-            <div style="margin-top: 40px; padding: 20px; background: #ecf0f1; border-radius: 10px;">
-                <p style="font-size: 1.2rem; color: #2c3e50;"><strong>ポイント：</strong> サーバーで動的にHTMLを生成し、クライアントで表示する仕組み</p>
-            </div>
-        </div>
-
-        <!-- スライド 16: 終了 -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <div style="margin-top: 50px;">
-                <h1 style="font-size: 3rem;">ありがとうございました！</h1>
-                <p style="font-size: 1.5rem; margin-top: 40px; color: #7f8c8d;">質問があれば、お気軽にどうぞ</p>
+            <div class="question-box" style="margin-top: 30px;">
+                🔬 では、本当にPHPがサーバーで動いているのか、<strong>hello02.php</strong> で確かめてみよう！
             </div>
         </div>
     </div>
 
     <div class="slide-counter">
-        <span id="current-slide">1</span> / <span id="total-slides">16</span>
+        <span id="current-slide">1</span> / <span id="total-slides">10</span>
     </div>
 
     <div class="navigation">
@@ -780,31 +736,68 @@ Content-Type: text/html; charset=UTF-8
 
         document.getElementById('total-slides').textContent = totalSlides;
 
-        function showSlide(n) {
+        // スライド内の「1ステップずつ表示する要素」を、data-step の順に並べて返す
+        function stepsOf(slide) {
+            const fragments = Array.from(slide.querySelectorAll('.fragment'));
+            const numbers = [...new Set(fragments.map(f => Number(f.dataset.step)))].sort((a, b) => a - b);
+            return numbers.map(n => fragments.filter(f => Number(f.dataset.step) === n));
+        }
+
+        function hiddenSteps(slide) {
+            return stepsOf(slide).filter(group => !group[0].classList.contains('visible'));
+        }
+
+        function visibleSteps(slide) {
+            return stepsOf(slide).filter(group => group[0].classList.contains('visible'));
+        }
+
+        // showAll が true のときは、そのスライドのステップを全部表示した状態で開く（戻ったとき用）
+        function showSlide(n, showAll = false) {
             slides[currentSlide].classList.remove('active');
             currentSlide = (n + totalSlides) % totalSlides;
-            slides[currentSlide].classList.add('active');
-            
+            const slide = slides[currentSlide];
+            slide.querySelectorAll('.fragment').forEach(f => f.classList.toggle('visible', showAll));
+            slide.classList.add('active');
+
             document.getElementById('current-slide').textContent = currentSlide + 1;
-            
-            document.getElementById('prev-btn').disabled = currentSlide === 0;
-            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+            updateButtons();
+        }
+
+        function updateButtons() {
+            const slide = slides[currentSlide];
+            document.getElementById('prev-btn').disabled =
+                currentSlide === 0 && visibleSteps(slide).length === 0;
+            document.getElementById('next-btn').disabled =
+                currentSlide === totalSlides - 1 && hiddenSteps(slide).length === 0;
         }
 
         function nextSlide() {
+            const hidden = hiddenSteps(slides[currentSlide]);
+            if (hidden.length > 0) {
+                hidden[0].forEach(f => f.classList.add('visible'));
+                updateButtons();
+                return;
+            }
             if (currentSlide < totalSlides - 1) {
                 showSlide(currentSlide + 1);
             }
         }
 
         function previousSlide() {
+            const visible = visibleSteps(slides[currentSlide]);
+            if (visible.length > 0) {
+                visible[visible.length - 1].forEach(f => f.classList.remove('visible'));
+                updateButtons();
+                return;
+            }
             if (currentSlide > 0) {
-                showSlide(currentSlide - 1);
+                showSlide(currentSlide - 1, true);
             }
         }
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
                 nextSlide();
             } else if (e.key === 'ArrowLeft') {
                 previousSlide();
