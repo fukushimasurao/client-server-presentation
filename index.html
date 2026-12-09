@@ -225,6 +225,44 @@
             transform: none;
         }
 
+        .db-box {
+            border-color: #8e44ad;
+        }
+
+        .pager {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 1000;
+        }
+
+        .pager-btn {
+            width: 36px;
+            height: 36px;
+            border: 2px solid #bdc3c7;
+            border-radius: 50%;
+            background: white;
+            color: #2c3e50;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pager-btn:hover {
+            border-color: #3498db;
+            color: #3498db;
+        }
+
+        .pager-btn.active {
+            background: #764ba2;
+            border-color: #764ba2;
+            color: white;
+        }
+
         .slide-counter {
             position: fixed;
             bottom: 30px;
@@ -506,29 +544,144 @@
         <div class="slide">
             <div class="copyright">© G's 福島</div>
             <h2>クライアントとサーバー</h2>
-            <div class="computer-server-diagram">
-                <div class="computer">
+            <div class="computer-server-diagram" style="max-width: 1150px; align-items: stretch;">
+                <div class="computer flow-box">
                     <div class="device-icon">🌐</div>
                     <h3>クライアント</h3>
-                    <p>ブラウザ<br>（Chrome, Safari など）</p>
+                    <p style="margin-bottom: 0;">ブラウザ（Chrome, Safari など）</p>
                     <p class="role">＝ お客さん</p>
+                    <div class="flow-step fragment" data-step="1"><strong>①</strong> URL を入力して<br>アクセスする</div>
+                    <div class="flow-step fragment" data-step="5" style="margin-top: 40px;"><strong>⑤</strong> 届いた HTML・CSS・JS を<br>読み込んで、画面に表示<br><span class="sub">HTML＝中身 / CSS＝見た目 / JS＝動き</span></div>
                 </div>
-                <div class="request-response">
-                    <span style="color: #e74c3c;">リクエスト（注文）→</span>
-                    <span style="color: #27ae60;">← レスポンス（料理）</span>
+                <div class="request-response flow-arrows">
+                    <div class="fragment" data-step="2">
+                        <span style="color: #e74c3c;">② リクエスト（GET）→</span>
+                        <div class="flow-step" style="font-size: 0.95rem;">GET /index.html<br><span class="sub">「このページをください」</span></div>
+                    </div>
+                    <div class="fragment" data-step="4">
+                        <span style="color: #27ae60;">← ④ レスポンス</span>
+                        <div class="flow-step" style="font-size: 0.95rem;">HTML / CSS / JS<br><span class="sub">ファイルが届く</span></div>
+                    </div>
                 </div>
-                <div class="server-box">
+                <div class="server-box flow-box">
                     <div class="device-icon">🖥️</div>
                     <h3>サーバー</h3>
-                    <p>Webサイトを<br>提供するコンピュータ</p>
+                    <p style="margin-bottom: 0;">Webサイトを提供するコンピュータ</p>
                     <p class="role">＝ お店</p>
+                    <div class="flow-step server fragment" data-step="3"><strong>③</strong> 用意してある <strong>index.html</strong> を<br>探して、そのまま返す<br><span class="sub">（まだPHPは出てきません）</span></div>
                 </div>
             </div>
-            <p style="margin-top: 20px;">ブラウザがURLにアクセスする ＝ お店に<strong>注文</strong>する</p>
-            <p>サーバーが返すHTML ＝ お店が出す<strong>料理</strong></p>
+            <p class="fragment" data-step="6" style="margin-top: 20px;">ブラウザがURLにアクセスする ＝ お店に<strong>注文</strong>する（リクエスト）</p>
+            <p class="fragment" data-step="6">サーバーが返すHTML ＝ お店が出す<strong>料理</strong>（レスポンス）</p>
         </div>
 
-        <!-- スライド 4: 静的と動的 -->
+        <!-- スライド 4: ログインするとDBから取得（田中さん） -->
+        <div class="slide">
+            <div class="copyright">© G's 福島</div>
+            <h2>PHPの場合：ログインすると、何が起きる？（1人目：田中さん）</h2>
+            <div class="computer-server-diagram" style="max-width: 1400px; align-items: stretch;">
+                <div class="computer flow-box">
+                    <div class="device-icon">🌐</div>
+                    <h3>ブラウザ</h3>
+                    <div class="flow-step fragment" data-step="1"><strong>①</strong> login.php のフォームに<br>ID・パスワードを<br>入力して「ログイン」</div>
+                    <div class="flow-step fragment" data-step="7" style="margin-top: 40px;"><strong>⑦</strong> 届いたHTMLを表示<br><span class="sub">「田中さん、こんにちは！<br>出身：東京」</span></div>
+                </div>
+                <div class="request-response flow-arrows">
+                    <div class="fragment" data-step="2">
+                        <span style="color: #e74c3c;">② リクエスト →</span>
+                        <div class="flow-step" style="font-size: 0.95rem;">入力内容（POST）<br><span class="sub">id=tanaka / password=●●●●<br>※ URL には出ません</span></div>
+                    </div>
+                    <div class="fragment" data-step="6">
+                        <span style="color: #27ae60;">← ⑥ レスポンス</span>
+                        <div class="flow-step" style="font-size: 0.95rem;">HTML<br><span class="sub">（田中さんの情報入り）</span></div>
+                    </div>
+                </div>
+                <div class="server-box flow-box">
+                    <div class="device-icon">🖥️</div>
+                    <h3>サーバー</h3>
+                    <div class="fragment" data-step="3">
+                        <div class="flow-step server"><strong>③</strong> login_act.php の <strong>PHP</strong> が動く</div>
+                        <ul class="flow-list">
+                            <li><code>$_POST</code> で受け取る</li>
+                            <li>DBに<strong>問い合わせ</strong>る</li>
+                            <li>取得した情報で<strong>HTML</strong>を作る</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="request-response flow-arrows">
+                    <div class="fragment" data-step="4">
+                        <span style="color: #8e44ad;">④ 問い合わせ →</span>
+                        <div class="flow-step" style="font-size: 0.95rem;">「tanaka さんの<br>情報をください」</div>
+                    </div>
+                    <div class="fragment" data-step="5">
+                        <span style="color: #8e44ad;">← ⑤ <strong>取得</strong></span>
+                        <div class="flow-step" style="font-size: 0.95rem;">田中 / 東京</div>
+                    </div>
+                </div>
+                <div class="computer flow-box db-box fragment" data-step="4">
+                    <div class="device-icon">🗄️</div>
+                    <h3 style="font-size: 1.4rem;">データベース（DB）</h3>
+                    <div class="flow-step"><span class="sub">登録されているユーザー</span><br><span style="background: #fff3cd; border-radius: 4px; padding: 0 6px;">tanaka：田中 / 東京</span><br>suzuki：鈴木 / 大阪</div>
+                </div>
+            </div>
+            <p class="fragment" data-step="8" style="margin-top: 20px;">PHPはサーバーで <strong>受け取って → DBから取得して → HTMLにして返す</strong></p>
+            <p class="fragment" data-step="8" style="font-size: 1.1rem; color: #7f8c8d;">※ 今日はDBは利用しません（今日は data.txt に保存します）。DBは Day2、ログインは Day4 で作ります</p>
+        </div>
+
+        <!-- スライド 5: ログインするとDBから取得（鈴木さん） -->
+        <div class="slide">
+            <div class="copyright">© G's 福島</div>
+            <h2>PHPの場合：ログインすると、何が起きる？（2人目：鈴木さん）</h2>
+            <div class="computer-server-diagram" style="max-width: 1400px; align-items: stretch;">
+                <div class="computer flow-box">
+                    <div class="device-icon">🌐</div>
+                    <h3>ブラウザ</h3>
+                    <div class="flow-step fragment" data-step="1"><strong>①</strong> login.php のフォームに<br>ID・パスワードを<br>入力して「ログイン」</div>
+                    <div class="flow-step fragment" data-step="7" style="margin-top: 40px;"><strong>⑦</strong> 届いたHTMLを表示<br><span class="sub">「鈴木さん、こんにちは！<br>出身：大阪」</span></div>
+                </div>
+                <div class="request-response flow-arrows">
+                    <div class="fragment" data-step="2">
+                        <span style="color: #e74c3c;">② リクエスト →</span>
+                        <div class="flow-step" style="font-size: 0.95rem;">入力内容（POST）<br><span class="sub">id=suzuki / password=●●●●<br>※ URL には出ません</span></div>
+                    </div>
+                    <div class="fragment" data-step="6">
+                        <span style="color: #27ae60;">← ⑥ レスポンス</span>
+                        <div class="flow-step" style="font-size: 0.95rem;">HTML<br><span class="sub">（鈴木さんの情報入り）</span></div>
+                    </div>
+                </div>
+                <div class="server-box flow-box">
+                    <div class="device-icon">🖥️</div>
+                    <h3>サーバー</h3>
+                    <div class="fragment" data-step="3">
+                        <div class="flow-step server"><strong>③</strong> login_act.php の <strong>PHP</strong> が動く</div>
+                        <ul class="flow-list">
+                            <li><code>$_POST</code> で受け取る</li>
+                            <li>DBに<strong>問い合わせ</strong>る</li>
+                            <li>取得した情報で<strong>HTML</strong>を作る</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="request-response flow-arrows">
+                    <div class="fragment" data-step="4">
+                        <span style="color: #8e44ad;">④ 問い合わせ →</span>
+                        <div class="flow-step" style="font-size: 0.95rem;">「suzuki さんの<br>情報をください」</div>
+                    </div>
+                    <div class="fragment" data-step="5">
+                        <span style="color: #8e44ad;">← ⑤ <strong>取得</strong></span>
+                        <div class="flow-step" style="font-size: 0.95rem;">鈴木 / 大阪</div>
+                    </div>
+                </div>
+                <div class="computer flow-box db-box fragment" data-step="4">
+                    <div class="device-icon">🗄️</div>
+                    <h3 style="font-size: 1.4rem;">データベース（DB）</h3>
+                    <div class="flow-step"><span class="sub">登録されているユーザー</span><br>tanaka：田中 / 東京<br><span style="background: #fff3cd; border-radius: 4px; padding: 0 6px;">suzuki：鈴木 / 大阪</span></div>
+                </div>
+            </div>
+            <p class="fragment" data-step="8" style="margin-top: 20px;">同じ login_act.php のままで、<strong>ログインした人の情報</strong>が取れる</p>
+            <p class="fragment" data-step="8" style="font-size: 1.1rem; color: #7f8c8d;">データをサーバー（DB）に置いておけるから、<strong>ユーザーごとに違う情報</strong>を出せて、みんなで<strong>共有</strong>できます</p>
+        </div>
+
+        <!-- スライド 6: 静的と動的 -->
         <div class="slide">
             <div class="copyright">© G's 福島</div>
             <h2>静的なページと、動的なページ</h2>
@@ -550,7 +703,7 @@
             </div>
         </div>
 
-        <!-- スライド 5: PHPは厨房で動く -->
+        <!-- スライド 7: PHPは厨房で動く -->
         <div class="slide">
             <div class="copyright">© G's 福島</div>
             <h2>PHPは「お店の厨房」で動く</h2>
@@ -572,7 +725,7 @@
             <p style="margin-top: 10px;">予想を<strong>Slack</strong>に書いてください。答えは、このあと<strong>実験</strong>で確かめます</p>
         </div>
 
-        <!-- スライド 6: JSとPHPの違い -->
+        <!-- スライド 8: JSとPHPの違い -->
         <div class="slide">
             <div class="copyright">© G's 福島</div>
             <h2>JavaScript と PHP の違い</h2>
@@ -610,75 +763,10 @@
             <p style="margin-top: 20px;">どちらが偉いではなく、<strong>役割分担</strong>です</p>
         </div>
 
-        <!-- スライド 7: なぜサーバーが必要？ -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>なぜサーバーで動かすの？</h2>
-            <div class="two-columns">
-                <div class="column" style="background: #f8f9fa; border-color: #6c757d;">
-                    <h3 style="color: #6c757d;">JavaScript だけだと…</h3>
-                    <p style="font-size: 2.5rem; margin: 10px 0;">🌐 🌐 🌐</p>
-                    <p>入力したデータは<br><strong>自分のブラウザの中だけ</strong></p>
-                    <p class="feature">👉 他の人からは見えない</p>
-                </div>
-                <div class="column" style="background: #e8f6f3; border-color: #27ae60;">
-                    <h3 style="color: #27ae60;">PHP（サーバー）があると</h3>
-                    <p style="font-size: 2.5rem; margin: 10px 0;">🌐 🌐 🌐 → 🖥️</p>
-                    <p>データを<strong>サーバーに保存</strong>して</p>
-                    <p class="feature">👉 <strong>みんなで共有</strong>できる</p>
-                </div>
-            </div>
-            <div class="roadmap">
-                <div class="step"><span>今日</span>テキストファイルに保存</div>
-                <div class="arrow">→</div>
-                <div class="step"><span>Day2</span>データベースに保存</div>
-                <div class="arrow">→</div>
-                <div class="step"><span>Day4</span>ログイン機能</div>
-            </div>
-        </div>
-
-        <!-- スライド 8: フォームで送ると何が起きる？ -->
-        <div class="slide">
-            <div class="copyright">© G's 福島</div>
-            <h2>フォームで送ると、何が起きる？</h2>
-            <div class="computer-server-diagram" style="max-width: 1150px; align-items: stretch;">
-                <div class="computer flow-box">
-                    <div class="device-icon">🌐</div>
-                    <h3>ブラウザ</h3>
-                    <div class="flow-step fragment" data-step="1"><strong>①</strong> input.php のフォームに<br>入力して「送信」</div>
-                    <div class="flow-step fragment" data-step="5" style="margin-top: 60px;"><strong>⑤</strong> 届いたHTMLを表示<br><span class="sub">「書き込みしました」</span></div>
-                </div>
-                <div class="request-response flow-arrows">
-                    <div class="fragment" data-step="2">
-                        <span style="color: #e74c3c;">② リクエスト →</span>
-                        <div class="url-bar" style="font-size: 0.9rem;">name=田中&amp;birthPlace=東京</div>
-                    </div>
-                    <div class="fragment" data-step="4">
-                        <span style="color: #27ae60;">← ④ レスポンス</span>
-                        <div class="url-bar" style="font-size: 0.9rem;">HTML</div>
-                    </div>
-                </div>
-                <div class="server-box flow-box">
-                    <div class="device-icon">🖥️</div>
-                    <h3>サーバー</h3>
-                    <div class="fragment" data-step="3">
-                    <div class="flow-step server"><strong>③</strong> write.php の <strong>PHP</strong> が動く</div>
-                    <ul class="flow-list">
-                        <li><code>$_POST</code> で受け取る</li>
-                        <li><code>data.txt</code> に保存する</li>
-                        <li>結果の<strong>HTML</strong>を作る</li>
-                    </ul>
-                    </div>
-                </div>
-            </div>
-            <p class="fragment" data-step="6" style="margin-top: 20px;">PHPはサーバーで <strong>受け取って → 処理して → HTMLにして返す</strong></p>
-            <p class="fragment" data-step="6" style="font-size: 1.1rem; color: #7f8c8d;">この流れを、今日のコマ2（受け取る）とコマ3（保存する）で作ります</p>
-        </div>
-
         <!-- スライド 9: XAMPP -->
         <div class="slide">
             <div class="copyright">© G's 福島</div>
-            <h2>XAMPP：自分のPCの中に「お店」を開く</h2>
+            <h2>XAMPP / MAMP：自分のPCの中に「お店」を開く</h2>
             <div class="my-pc">
                 <h3>💻 あなたのパソコン</h3>
                 <div class="computer-server-diagram" style="margin: 10px 0;">
@@ -693,13 +781,16 @@
                     </div>
                     <div class="server-box" style="min-width: 220px;">
                         <div class="device-icon">⚙️</div>
-                        <h4>XAMPP</h4>
+                        <h4>XAMPP / MAMP</h4>
                         <p class="role">お店</p>
                         <p style="font-size: 1rem; margin: 0;">Apache（Webサーバー）<br>PHP（プログラム実行）<br>MySQL（DB・Day2から）</p>
                     </div>
                 </div>
             </div>
             <p style="margin-top: 20px;"><strong>localhost</strong> ＝「自分自身のPC」という意味</p>
+            <p style="font-size: 1.1rem;">🌐 <span class="url-bar" style="display: inline-block; margin: 0;">localhost/gs_code/php01/hello01.php</span>
+                ＝ 📁 <span class="url-bar" style="display: inline-block; margin: 0;">htdocs/gs_code/php01/hello01.php</span> を開く</p>
+            <p style="font-size: 1rem; color: #7f8c8d;">MAMP の人は <strong>localhost:8888</strong>/gs_code/php01/hello01.php（フォルダは MAMP の htdocs）</p>
             <p style="font-size: 1.1rem; color: #7f8c8d;">1台のPCが、お客さんとお店の<strong>両方の役</strong>をしています<br>本番では、お店は外部のサーバー（レンタルサーバーやAWSなど）に置きます</p>
         </div>
 
@@ -715,7 +806,7 @@
                 <li>サーバーがあるから、データを<strong>保存・共有</strong>できる</li>
             </ul>
             <div class="question-box" style="margin-top: 30px;">
-                🔬 では、本当にPHPがサーバーで動いているのか、<strong>hello02.php</strong> で確かめてみよう！
+                🔬 まず自分のPCで <strong>hello01.php</strong> を動かして、そのあと <strong>hello02.php</strong> で「本当にPHPはサーバーで動いているのか」を確かめてみよう！
             </div>
         </div>
     </div>
@@ -723,6 +814,8 @@
     <div class="slide-counter">
         <span id="current-slide">1</span> / <span id="total-slides">10</span>
     </div>
+
+    <div class="pager" id="pager"></div>
 
     <div class="navigation">
         <button class="nav-btn" id="prev-btn" onclick="previousSlide()">← 前へ</button>
@@ -735,6 +828,22 @@
         const totalSlides = slides.length;
 
         document.getElementById('total-slides').textContent = totalSlides;
+
+        // フッターのページ番号（クリックでそのページへ移動）
+        slides.forEach((slide, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'pager-btn';
+            btn.textContent = i + 1;
+            const heading = slide.querySelector('h1, h2');
+            btn.title = (i + 1) + '. ' + (heading ? heading.textContent.trim() : '');
+            btn.addEventListener('click', () => {
+                btn.blur(); // スペースキーで、同じボタンが押されないように
+                if (i !== currentSlide) {
+                    showSlide(i, i < currentSlide); // 戻るときは、ステップを全部表示した状態で開く
+                }
+            });
+            document.getElementById('pager').appendChild(btn);
+        });
 
         // スライド内の「1ステップずつ表示する要素」を、data-step の順に並べて返す
         function stepsOf(slide) {
@@ -760,6 +869,7 @@
             slide.classList.add('active');
 
             document.getElementById('current-slide').textContent = currentSlide + 1;
+            document.querySelectorAll('.pager-btn').forEach((b, i) => b.classList.toggle('active', i === currentSlide));
             updateButtons();
         }
 
